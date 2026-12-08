@@ -8,9 +8,9 @@ An end-to-end CRISP-DM analysis of what drives used car listing prices in the Un
 
 ## Project Overview
 
-Starting from a Kaggle dataset of **426,880** U.S. used vehicle listings (`data/vehicles.csv`), we explored data quality issues, removed cross-posted duplicate listings and non-retail outliers, engineered age and annual-mileage features, and trained seven cross-validated regression models to predict listing `price` and quantify how individual vehicle attributes affect resale value.
+Starting from a Kaggle dataset of **426,880** U.S. used vehicle listings (`data/vehicles.csv`), I explored data quality issues, removed cross-posted duplicate listings and non-retail outliers, engineered age and annual-mileage features, and trained seven cross-validated regression models to predict listing `price` and quantify how individual vehicle attributes affect resale value.
 
-After deduplicating repeated `VIN`s and cross-posted ads (a single vehicle appeared up to 261 times across regions) and scoping to mainstream retail inventory ($1,000 to $100,000, model years 1990 to 2022, 100 to 300,000 miles), our final modeling dataset contains **195,394 unique vehicles**.
+After deduplicating repeated VINs and cross-posted ads (a single vehicle appeared up to 261 times across regions) and scoping to mainstream retail inventory ($1,000 to $100,000, model years 1990 to 2022, 100 to 300,000 miles), my final modeling dataset contains 195,394 unique vehicles.
 
 ---
 
@@ -31,7 +31,7 @@ After deduplicating repeated `VIN`s and cross-posted ads (a single vehicle appea
 
 ## Model Performance Summary
 
-All models were evaluated with 5-fold cross-validation (`GridSearchCV`) using **RMSE** (in USD) as the primary selection metric, alongside **MAE** and **$R^2$** on a 20% held-out test set.
+All models were evaluated with 5-fold cross-validation using **RMSE** (in USD) as the primary selection metric, alongside **MAE** and **$R^2$** on a 20% held-out test set.
 
 | Model | 5-Fold CV RMSE | Test RMSE | Test MAE | Test $R^2$ |
 | --- | ---: | ---: | ---: | ---: |
@@ -43,7 +43,7 @@ All models were evaluated with 5-fold cross-validation (`GridSearchCV`) using **
 | Linear Regression | $7,339 | $7,356 | $5,044 | 0.677 |
 | Huber Regression | $7,556 | $7,519 | $4,932 | 0.662 |
 
-- Expanding numeric and one-hot categorical features into degree-2 polynomial and pairwise interaction terms with Ridge regularization (`alpha = 50`) lifts test $R^2$ from **0.677 to 0.810**, capturing how depreciation curves differ across makes, drivetrains, fuel types, and body styles.
+- Expanding numeric and one-hot categorical features into degree-2 polynomial and pairwise interaction terms with Ridge regularization (alpha = 50) lifts test $R^2$ from **0.677 to 0.810**, capturing how depreciation curves differ across makes, drivetrains, fuel types, and body styles.
 - Across mainstream vehicles under $35,000 (nearly 92% of the market), average absolute error stays between **$2,511** ($1K to $10K) and **$4,405** ($20K to $35K). Larger errors occur above $50,000 where exact model and trim packages drive wide price differences.
 
 ![Model Comparison Across Test RMSE, Test MAE, and Test R^2](images/model_comparison.png)
@@ -60,8 +60,8 @@ All models were evaluated with 5-fold cross-validation (`GridSearchCV`) using **
 
 ## Next Steps
 
-- **Standardize model and trim text:** Parsing the raw `model` field into clean model and trim tiers is the biggest upgrade to improve accuracy above $35,000.
-- **Combine with actual sale prices and days on lot:** Pairing listing prices with closed transaction prices and turn-time data will show which high-value segments deliver the best return on capital.
+- **Standardize model and trim text:** Parsing the raw model field into clean model and trim tiers is the biggest upgrade to improve accuracy above $35,000.
+- **Combine with actual sale prices and days on lot:** Pairing listing prices with closed transaction prices and turn over time data will show which high-value segments deliver the best return on capital.
 - **Add vehicle history and regional seasonality:** Incorporating accident/service records and local seasonal demand (such as winter 4WD demand) will make the model stronger as a daily appraisal tool.
 
 ---
